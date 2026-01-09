@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unlock Your Gift 🖤</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #1a1a1a, #0b0b0b);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      color: #eaeaea;
+    }
+
+    .box {
+      background: rgba(20, 20, 20, 0.9);
+      padding: 42px;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(255, 90, 122, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    h1 {
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #111;
+      color: #fff;
+      outline: none;
+      box-shadow: inset 0 0 0 1px #222;
+    }
+
+    input::placeholder {
+      color: #777;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 14px;
+      font-size: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff5a7a, #ff2e63);
+      color: white;
+      cursor: pointer;
+      width: 100%;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .error {
+      color: #ff6b6b;
+      margin-top: 16px;
+      display: none;
+      font-weight: 500;
+    }
+
+    .coupon {
+      display: none;
+      margin-top: 32px;
+    }
+
+    .code {
+      font-size: 18px;
+      font-weight: 600;
+      background: #0d0d0d;
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+      letter-spacing: 1.2px;
+      line-height: 1.6;
+      box-shadow: inset 0 0 0 1px #222;
+    }
+
+    .blurred {
+      filter: blur(6px);
+      user-select: none;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>🖤 Unlock the Gift</h1>
+    <p>
+      Not everyone gets this.<br>
+      Answer to find what's inside.
+    </p>
+
+    <p><strong>1 — What is your nickname?</strong></p>
+    <input id="nickname" placeholder="You know this…" />
+
+    <p style="margin-top:18px;"><strong>2 — What is your favorite dessert?</strong></p>
+    <input id="dessert" placeholder="Think sweet" />
+
+    <button onclick="checkAnswer()">Unlock</button>
+
+    <div class="error" id="error">
+      Wrong. Try again 😏
+    </div>
+
+    <div class="coupon" id="coupon">
+      <h2>🎉 Access Granted</h2>
+      <p>Your Westside coupon Ms Aditi:</p>
+
+      <div class="code blurred" id="couponBox">
+        Code: 1000980030810955<br>
+        PIN: 161666
+      </div>
+
+      <button onclick="copyCoupon()">Copy Code</button>
+
+      <p id="copiedMsg" style="display:none; margin-top:12px; opacity:0.8;">
+        Copied. Don’t lose it 🖤
+      </p>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    function checkAnswer() {
+      const nickname = document.getElementById("nickname").value.trim().toLowerCase();
+      const dessert = document.getElementById("dessert").value.trim().toLowerCase();
+
+      const correctNickname = "useful dustbin";     // change if needed
+      const correctDessert = "cheesecake";   // change if needed
+
+      if (nickname === correctNickname && dessert === correctDessert) {
+        document.getElementById("coupon").style.display = "block";
+        document.getElementById("error").style.display = "none";
+        launchConfetti();
+      } else {
+        document.getElementById("error").style.display = "block";
+      }
+    }
+
+    function copyCoupon() {
+      const text = "Code: 1000980030810955 | PIN: 161666";
+      navigator.clipboard.writeText(text);
+
+      document.getElementById("couponBox").classList.remove("blurred");
+      document.getElementById("copiedMsg").style.display = "block";
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = Array.from({ length: 120 }).map(() => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 5 + 3,
+        d: Math.random() * 8,
+        color: `hsl(${Math.random() * 360}, 90%, 60%)`
+      }));
+
+      let angle = 0;
+      (function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        angle += 0.01;
+        pieces.forEach(p => {
+          p.y += Math.cos(angle + p.d) + 1.5;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      })();
+    }
+  </script>
+
+</body>
+</html>
